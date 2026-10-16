@@ -1,0 +1,6 @@
+# Shopify CLI theme configuration for One Kart
+# Working directory: C:\Users\zezos\OneDrive\Desktop\orca\One Kart
+
+[environments.default]
+store = "one-kart-ijvcgr06.myshopify.com"
+path = "."

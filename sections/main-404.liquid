@@ -1,0 +1,257 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign is_collection_route = false
+  assign current_path = request.path | downcase
+  if current_path contains '/collections/'
+    assign col_slug = current_path | split: '/collections/' | last | split: '/' | first | split: '?' | first
+
+    case col_slug
+      when 'electrics', 'electronics'
+        assign is_collection_route = true
+        assign col_title = 'Electronics'
+        assign col_desc = 'Smart electronics, personal care devices, lighting, and modern home tech.'
+      when 'acessories', 'accessories'
+        assign is_collection_route = true
+        assign col_title = 'Accessories'
+        assign col_desc = 'Everyday essentials, lifestyle accessories, home organization, and jewelry.'
+      when 'nutritionals', 'nutritions'
+        assign is_collection_route = true
+        assign col_title = 'Nutritions'
+        assign col_desc = 'Premium wellness formulas, health essentials, and nourishing skincare oils.'
+      when 'pets'
+        assign is_collection_route = true
+        assign col_title = 'Pets'
+        assign col_desc = 'Comfortable beds, grooming essentials, and accessories for your pets.'
+      when 'best-sellers'
+        assign is_collection_route = true
+        assign col_title = 'Best sellers'
+        assign col_desc = 'Discover our top-rated, customer-favorite products across all categories.'
+      when 'new-arrivals'
+        assign is_collection_route = true
+        assign col_title = 'New Arrivals'
+        assign col_desc = 'Fresh additions and trending new arrivals curated for your daily lifestyle.'
+    endcase
+  endif
+-%}
+
+{%- if is_collection_route -%}
+  <div class="color-background-1 gradient section-template--main-padding">
+    <div class="page-width">
+      <div class="collection-hero text-center" style="margin-bottom: 3.5rem; text-align: center;">
+        <span class="caption-large" style="color: var(--color-primary, #FF6E04); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; display: inline-block; margin-bottom: 0.8rem;">Collection</span>
+        <h1 class="collection-hero__title h1" style="margin-top: 0; margin-bottom: 1rem;">
+          {{ col_title }}
+        </h1>
+        <p class="collection-hero__description text-body" style="max-width: 60rem; margin: 0 auto; color: rgba(var(--color-foreground), 0.75);">
+          {{ col_desc }}
+        </p>
+      </div>
+
+      <div class="collection">
+        <ul
+          id="product-grid"
+          class="grid product-grid lumin-grid grid--2-col-tablet-down grid--4-col-desktop"
+          role="list"
+        >
+          {%- assign rendered_count = 0 -%}
+          {%- for product in collections['all'].products -%}
+            {%- liquid
+              assign p_title = product.title | downcase
+              assign should_include = false
+
+              case col_slug
+                when 'electrics', 'electronics'
+                  if p_title contains 'hair dryer' or p_title contains 'straightening comb' or p_title contains 'light' or p_title contains 'lamp' or p_title contains 'charger' or p_title contains 'cleaning brush' or p_title contains 'juicer' or p_title contains 'drawing board' or p_title contains 'heating' or p_title contains 'therapy' or p_title contains 'hearing aids' or p_title contains 'blower' or p_title contains 'solder' or p_title contains 'toothbrush' or p_title contains 'fat-burning' or p_title contains 'tiller' or p_title contains 'backlight' or p_title contains 'therawrap' or p_title contains 'ankle balance'
+                    assign should_include = true
+                  endif
+                when 'pets'
+                  if p_title contains 'pet' or p_title contains 'dog' or p_title contains 'cat' or p_title contains 'grooming' or p_title contains 'slow-feeding' or p_title contains 'maltose stress'
+                    assign should_include = true
+                  endif
+                when 'nutritionals', 'nutritions'
+                  if p_title contains 'vitamin' or p_title contains 'joint support' or p_title contains 'soursop' or p_title contains 'sunscreen' or p_title contains 'sinus' or p_title contains 'retinol' or p_title contains 'cream'
+                    assign should_include = true
+                  endif
+                when 'acessories', 'accessories'
+                  if p_title contains 'necklace' or p_title contains 'silicone' or p_title contains 'storage' or p_title contains 'hanger' or p_title contains 'basket' or p_title contains 'stool' or p_title contains 'beads' or p_title contains 'pants' or p_title contains 'fishing' or p_title contains 'scale' or p_title contains 'figurine' or p_title contains 'ponytail' or p_title contains 'shoe' or p_title contains 'insole' or p_title contains 'posture' or p_title contains 'carrier' or p_title contains 'doll' or p_title contains 'hooks' or p_title contains 'film' or p_title contains 'head'
+                    assign should_include = true
+                  endif
+                when 'best-sellers'
+                  if p_title contains 'neck pillow' or p_title contains 'pants hanger' or p_title contains 'storage basket' or p_title contains 'knee compression' or p_title contains 'storage box' or p_title contains 'solder' or p_title contains 'oil film' or p_title contains 'shampoo comb' or p_title contains 'baby carrier' or p_title contains 'posture corrector' or p_title contains 'pet bed' or p_title contains 'hair dryer' or p_title contains 'charger' or p_title contains 'folding stool'
+                    assign should_include = true
+                  endif
+                when 'new-arrivals'
+                  if p_title contains 'leaf blower' or p_title contains 'soursop' or p_title contains 'joint support' or p_title contains 'projection night light' or p_title contains 'night light' or p_title contains 'scale scraper' or p_title contains 'magic beads' or p_title contains 'tv backlight' or p_title contains 'baby carrier' or p_title contains 'drawing board' or p_title contains 'fishing game'
+                    assign should_include = true
+                  endif
+              endcase
+            -%}
+
+            {%- if should_include -%}
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+              <li class="grid__item">
+                {% render 'card-product',
+                  card_product: product,
+                  media_aspect_ratio: 'adapt',
+                  show_secondary_image: true,
+                  lazy_load: false
+                %}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- if rendered_count == 0 -%}
+          <div class="center" style="padding: 4rem 0;">
+            <p>Products will appear here once updated.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="button">Browse All Products</a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- else -%}
+  <style type="text/css">
+    .template-404 .title + * {
+      margin-top: 1rem;
+    }
+
+    @media screen and (min-width: 750px) {
+      .template-404 .title + * {
+        margin-top: 2rem;
+      }
+    }
+
+    .collection-fallback-container {
+      display: none;
+      padding: 4rem 1.5rem 6rem;
+      text-align: center;
+    }
+
+    .collection-fallback-container.is-visible {
+      display: block;
+    }
+
+    .collection-fallback-hero {
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .collection-fallback-kicker {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-primary, #FF6E04);
+      margin-bottom: 0.8rem;
+    }
+
+    .collection-fallback-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+    }
+
+    .collection-fallback-desc {
+      font-size: 1.5rem;
+      color: rgba(var(--color-foreground), 0.75);
+      line-height: 1.6;
+      margin: 0 auto 2.5rem;
+    }
+
+    .collection-fallback-actions {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+
+  <div id="CollectionFallbackContainer" class="collection-fallback-container page-width">
+    <div class="collection-fallback-hero">
+      <div class="collection-fallback-kicker">Collection</div>
+      <h1 id="CollectionFallbackTitle" class="collection-fallback-title">Collection</h1>
+      <p id="CollectionFallbackDesc" class="collection-fallback-desc"></p>
+      <div class="collection-fallback-actions">
+        <a href="/collections/all" class="button button--primary">Browse Catalog</a>
+        <a href="/" class="button button--secondary">Return to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="Standard404Block" class="template-404 page-width page-margin center">
+    <p>
+      {{ 'templates.404.subtext' | t }}
+    </p>
+    <h1 class="title">
+      {{ 'templates.404.title' | t }}
+    </h1>
+    <a href="{{ routes.all_products_collection_url }}" class="button">
+      {{ 'general.continue_shopping' | t }}
+    </a>
+  </div>
+
+  <script>
+    (function() {
+      var path = (window.location.pathname || '').toLowerCase();
+      var collections = {
+        'electrics': {
+          title: 'Electronics',
+          desc: 'Smart electronics, personal care devices, lighting, and modern home tech.'
+        },
+        'electronics': {
+          title: 'Electronics',
+          desc: 'Smart electronics, personal care devices, lighting, and modern home tech.'
+        },
+        'acessories': {
+          title: 'Accessories',
+          desc: 'Everyday essentials, lifestyle accessories, home organization, and jewelry.'
+        },
+        'accessories': {
+          title: 'Accessories',
+          desc: 'Everyday essentials, lifestyle accessories, home organization, and jewelry.'
+        },
+        'nutritionals': {
+          title: 'Nutritions',
+          desc: 'Premium wellness formulas, health essentials, and nourishing skincare oils.'
+        },
+        'nutritions': {
+          title: 'Nutritions',
+          desc: 'Premium wellness formulas, health essentials, and nourishing skincare oils.'
+        },
+        'pets': {
+          title: 'Pets',
+          desc: 'Comfortable beds, grooming essentials, and accessories for your pets.'
+        },
+        'best-sellers': {
+          title: 'Best sellers',
+          desc: 'Discover our top-rated, customer-favorite products across all categories.'
+        },
+        'new-arrivals': {
+          title: 'New Arrivals',
+          desc: 'Fresh additions and trending new arrivals curated for your daily lifestyle.'
+        }
+      };
+
+      if (path.indexOf('/collections/') !== -1) {
+        var parts = path.split('/collections/')[1].split('/')[0].split('?')[0];
+        var info = collections[parts];
+        if (info) {
+          var container = document.getElementById('CollectionFallbackContainer');
+          var std404 = document.getElementById('Standard404Block');
+          var titleEl = document.getElementById('CollectionFallbackTitle');
+          var descEl = document.getElementById('CollectionFallbackDesc');
+
+          if (titleEl) titleEl.textContent = info.title;
+          if (descEl) descEl.textContent = info.desc;
+          if (std404) std404.style.display = 'none';
+          if (container) container.classList.add('is-visible');
+        }
+      }
+    })();
+  </script>
+{%- endif -%}
+

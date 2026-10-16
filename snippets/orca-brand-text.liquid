@@ -1,0 +1,25 @@
+{%- comment -%}
+  Customer-facing copy: replace legacy brand names with One Kart.
+  @param {string} text
+{%- endcomment -%}
+{%- assign clean_text = text
+  | replace: 'WezzaFamme', 'One Kart'
+  | replace: 'wezzafamme', 'One Kart'
+  | replace: 'Wezzafamme', 'One Kart'
+  | replace: 'WezzaFemme', 'One Kart'
+  | replace: 'Wezzafemme', 'One Kart'
+  | replace: 'wezzafemme', 'One Kart'
+  | replace: 'WEZZAFAMME', 'One Kart'
+  | replace: 'WEZZAFEMME', 'One Kart'
+  | replace: 'Sollora', 'One Kart'
+  | replace: 'SOLLORA', 'One Kart'
+  | replace: 'sollora', 'One Kart'
+  | replace: 'Solora', 'One Kart'
+  | replace: 'solora', 'One Kart'
+  | replace: 'Vostara', 'One Kart'
+  | replace: 'vostara', 'One Kart'
+  | replace: 'VOSTARA', 'One Kart'
+  | replace: 'Grabora', 'One Kart'
+  | replace: 'grabora', 'One Kart'
+-%}
+{{ clean_text }}
